@@ -27,7 +27,7 @@ textarea{width:100%;min-height:110px;margin-top:8px;padding:10px;border:1.5px so
 <span class="l">1. Language / भाषा:</span>
 <div class="g" id="lg"><button class="p a" onclick="sl('en',this)">English</button><button class="p" onclick="sl('he',this)">Hinglish</button><button class="p" onclick="sl('hi',this)">हिंदी</button></div>
 <span class="l">2. Treatment / इलाज:</span>
-<div class="g" id="tr"><button class="p a" onclick="st('g',this)">Checkup</button><button class="p" onclick="st('b',this)">Braces</button><button class="p" onclick="st('r',this)">RCT</button><button class="p" onclick="st('c',this)">Cleaning</button><button class="p" onclick="st('i',this)">Implant/Cap</button></div>
+<div class="g" id="tr"><button class="p a" onclick="st('g',this)">Checkup</button><button class="p" onclick="st('b',this)">Braces</button><button class="p" onclick="st('r',this)">RCT</button><button class="p" onclick="st('c',this)">Cleaning</button><button class="p" onclick="st('e',this)">Extraction</button><button class="p" onclick="st('m',this)">Implant</button><button class="p" onclick="st('i',this)">Cap/Crown</button></div>
 <span class="l">3. Your Review:</span>
 <textarea id="rb"></textarea>
 <button class="b1" onclick="nx()">🔄 Generate New Review</button>
@@ -37,21 +37,33 @@ textarea{width:100%;min-height:110px;margin-top:8px;padding:10px;border:1.5px so
 <script>
 const U="https://g.page/r/CdXzDiiiC6CJEBM/review";
 const R={
-en:{g:["Best dental clinic in Lakhisarai! Dr. Rahul Kumar and Dr. Prerna Soni are very polite, experienced, and provide painless treatment. Clean and hygienic clinic!","Wonderful experience at Prakhar Pragya Dental Clinic. Honest advice, modern equipment, and very caring doctors. Highly recommended!"],
-b:["Got my braces treatment from Dr. Rahul Kumar (MDS Orthodontics). Amazing results and very smooth, painless visits. Best orthodontist in Lakhisarai!","Highly recommend Prakhar Pragya Dental Clinic for braces and teeth alignment. Very professional specialist care."],
-r:["Completely painless Root Canal Treatment at Prakhar Pragya Dental Clinic! Thank you Dr. Rahul Kumar and Dr. Prerna Soni for such gentle care.","Best clinic in Lakhisarai for painless RCT. Very clean setup and polite doctors."],
-c:["Very gentle and thorough teeth cleaning/scaling. My teeth feel super fresh and clean. Best dental clinic in Lakhisarai!","Quick, painless scaling and great oral hygiene tips from Dr. Prerna Soni and Dr. Rahul Kumar."],
-i:["Got my dental cap/crown here. Perfect natural fitting and painless procedure. Very happy with Prakhar Pragya Dental Clinic!","Best clinic in Lakhisarai for dental implants and crowns. Skilled MDS specialists and hygienic clinic."]},
-he:{g:["Prakhar Pragya Dental Clinic, Lakhisarai mein bahut hi achha experience raha. Dr. Rahul Kumar aur Dr. Prerna Soni bina dard ke ilaaj karte hain. Best dental clinic!","Lakhisarai ka sabse bharosemand aur saaf-suthra dental clinic. Dono MDS doctors bahut pyaar se samjhate hain."],
-b:["Maine Dr. Rahul Kumar (MDS Orthodontics) se braces lagwaye hain. Bahut badhiya result mila. Tedhe-medhe daanton ke liye Lakhisarai ke best doctor hain!","Braces treatment ke liye Prakhar Pragya Dental Clinic sabse best hai. Bilkul dard nahi hota."],
-r:["Mujhe RCT se bahut darr lagta tha, par yahan bilkul bina dard ke Root Canal ho gaya. Dr. Rahul aur Dr. Prerna ka bahut shukriya!","Painless RCT ke liye Lakhisarai ka best clinic. Poori safai aur modern machines hain."],
-c:["Daant ki safai (scaling) bilkul bina dard ke hui aur daant ekdum chamak gaye. Bahut achha experience raha!","Teeth cleaning aur checkup ke liye Lakhisarai mein sabse sahi jagah."],
-i:["Yahan se dental cap lagwaya hai, fitting ekdum perfect aur natural lagti hai. Highly recommended!","Implant aur naye daant ke ilaaj ke liye Lakhisarai ka sabse bharosemand clinic."]},
-hi:{g:["प्रखर प्रज्ञा डेंटल क्लिनिक, लखीसराय में मेरा अनुभव बहुत शानदार रहा। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी बिना दर्द के बेहतरीन इलाज करते हैं।","लखीसराय का सबसे अच्छा और स्वच्छ डेंटल क्लिनिक। यहाँ आधुनिक मशीनों से आराम से इलाज होता है।"],
-b:["मैंने डॉ. राहुल कुमार (MDS ऑर्थोडोंटिक्स) से ब्रेसेस लगवाए हैं। बहुत ही बेहतरीन परिणाम मिला है। टेढ़े-मेढ़े दांतों के लिए सर्वश्रेष्ठ डॉक्टर हैं!","ब्रेसेस ट्रीटमेंट के लिए प्रखर प्रज्ञा डेंटल क्लिनिक सबसे बेस्ट है।"],
-r:["प्रखर प्रज्ञा डेंटल क्लिनिक में बिल्कुल बिना दर्द के रूट कैनाल (RCT) हो गया। डॉ. राहुल और डॉ. प्रेरणा का बहुत धन्यवाद!","बिना दर्द के RCT के लिए लखीसराय का सबसे अच्छा क्लिनिक।"],
-c:["दांतों की सफाई (स्केलिंग) बिल्कुल बिना दर्द के हुई और दांत एकदम साफ हो गए। बहुत अच्छा अनुभव रहा!","दांतों की सफाई और जांच के लिए लखीसराय का सबसे अच्छा क्लिनिक।"],
-i:["यहाँ से डेंटल कैप लगवाया है, फिटिंग एकदम परफेक्ट और प्राकृतिक लगती है।","इम्प्लांट और नए दांत लगवाने के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक।"]}
+en:{
+g:["Best dental clinic in Lakhisarai! Dr. Rahul Kumar and Dr. Prerna Soni are very polite, experienced, and provide painless treatment. Clean and hygienic clinic!","Wonderful experience at Prakhar Pragya Dental Clinic. Honest advice, modern equipment, and very caring doctors. Highly recommended!","Very satisfied with my dental checkup here. Both MDS doctors explain everything clearly and maintain top hygiene."],
+b:["Got my braces treatment from Dr. Rahul Kumar (MDS Orthodontics). Amazing results and very smooth, painless visits. Best orthodontist in Lakhisarai!","Highly recommend Prakhar Pragya Dental Clinic for braces and teeth alignment. Very professional specialist care.","Best place in Lakhisarai for braces and aligners. Dr. Rahul Kumar handles every step with great care and precision."],
+r:["Completely painless Root Canal Treatment at Prakhar Pragya Dental Clinic! Thank you Dr. Rahul Kumar and Dr. Prerna Soni for such gentle care.","Best clinic in Lakhisarai for painless RCT. Very clean setup and polite doctors.","Got my root canal done here without any pain or discomfort. Truly the best dental clinic in Lakhisarai!"],
+c:["Very gentle and thorough teeth cleaning/scaling. My teeth feel super fresh and clean. Best dental clinic in Lakhisarai!","Quick, painless scaling and great oral hygiene tips from Dr. Prerna Soni and Dr. Rahul Kumar.","Best experience for ultrasonic teeth cleaning. Very hygienic clinic and friendly doctors."],
+e:["Had a completely painless tooth extraction at Prakhar Pragya Dental Clinic, Lakhisarai. The doctors were very gentle and explained all aftercare steps clearly.","Very smooth and comfortable tooth extraction experience! Proper anaesthesia, clean setup, and caring doctors made it completely stress-free.","Got my damaged tooth extracted here with zero hassle and fast recovery. Best dental clinic in Lakhisarai for painless tooth extraction!"],
+m:["Very happy with my dental implant treatment at Prakhar Pragya Dental Clinic, Lakhisarai. Everything was explained patiently and the final tooth feels completely natural!","Got my missing tooth replaced with a dental implant here. Both the implant placement and final crown fitting were painless and handled with great care.","Best clinic in Lakhisarai for dental implants! Modern equipment, strict hygiene, and skilled MDS specialists."],
+i:["Got my dental cap/crown here. Perfect natural fitting and painless procedure. Very happy with Prakhar Pragya Dental Clinic!","Best clinic in Lakhisarai for zirconia and ceramic dental crowns. Natural look and very comfortable bite.","Very neat and accurate dental cap fitting by Dr. Rahul Kumar and Dr. Prerna Soni. Highly recommended!"]
+},
+he:{
+g:["Prakhar Pragya Dental Clinic, Lakhisarai mein bahut hi achha experience raha. Dr. Rahul Kumar aur Dr. Prerna Soni bina dard ke ilaaj karte hain. Best dental clinic!","Lakhisarai ka sabse bharosemand aur saaf-suthra dental clinic. Dono MDS doctors bahut pyaar se samjhate hain.","Dental checkup aur ilaaj ke liye Lakhisarai ki sabse best jagah. Modern machines aur bahut achha staff hai."],
+b:["Maine Dr. Rahul Kumar (MDS Orthodontics) se braces lagwaye hain. Bahut badhiya result mila. Tedhe-medhe daanton ke liye Lakhisarai ke best doctor hain!","Braces treatment ke liye Prakhar Pragya Dental Clinic sabse best hai. Bilkul dard nahi hota.","Tedhe-medhe daant seedhe karwane ke liye Dr. Rahul Kumar sabse best specialist hain. Bahut achha experience raha!"],
+r:["Mujhe RCT se bahut darr lagta tha, par yahan bilkul bina dard ke Root Canal ho gaya. Dr. Rahul aur Dr. Prerna ka bahut shukriya!","Painless RCT ke liye Lakhisarai ka best clinic. Poori safai aur modern machines hain.","Yahan root canal bilkul aaram se aur bina dard ke complete hua. Highly recommended!"],
+c:["Daant ki safai (scaling) bilkul bina dard ke hui aur daant ekdum chamak gaye. Bahut achha experience raha!","Teeth cleaning aur checkup ke liye Lakhisarai mein sabse sahi jagah.","Ultrasonic machine se daanton ki safai bahut achhe se hui. Clinic bhi bahut clean hai."],
+e:["Mujhe daant nikalwane se bahut darr lagta tha, par Prakhar Pragya Dental Clinic mein bilkul bina dard ke tooth extraction ho gaya. Bahut achha experience raha!","Yahan daant nikalwane ka ilaaj bahut aaram se aur safai se hua. Doctors ne baad ki care bhi achhe se samjhai.","Painless tooth extraction ke liye Lakhisarai ka sabse best clinic. Jaldi recovery ho gayi aur koi dikkat nahi hui!"],
+m:["Maine yahan se dental implant karwaya hai aur naya daant bilkul asli jaisa lagta hai. Dr. Rahul Kumar aur Dr. Prerna Soni ka bahut shukriya!","Khoye hue daant ki jagah fixed dental implant lagwane ke liye Lakhisarai ka sabse bharosemand clinic. Bilkul painless procedure raha.","Dental implant treatment ke liye best clinic! Har step ko achhe se samjhaya gaya aur fitting ekdum perfect hai."],
+i:["Yahan se dental cap lagwaya hai, fitting ekdum perfect aur natural lagti hai. Highly recommended!","Dental crown aur cap ke liye Lakhisarai ka sabse bharosemand clinic. Bilkul asli daant jaisa feel hota hai.","Cap fitting bilkul bina dard ke aur bahut safai se hui. Bahut khush hoon!"]
+},
+hi:{
+g:["प्रखर प्रज्ञा डेंटल क्लिनिक, लखीसराय में मेरा अनुभव बहुत शानदार रहा। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी बिना दर्द के बेहतरीन इलाज करते हैं।","लखीसराय का सबसे अच्छा और स्वच्छ डेंटल क्लिनिक। यहाँ आधुनिक मशीनों से आराम से इलाज होता है।","दांतों की जांच और इलाज के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक। दोनों MDS डॉक्टर बहुत अच्छे से समझाते हैं।"],
+b:["मैंने डॉ. राहुल कुमार (MDS ऑर्थोडोंटिक्स) से ब्रेसेस लगवाए हैं। बहुत ही बेहतरीन परिणाम मिला है। टेढ़े-मेढ़े दांतों के लिए सर्वश्रेष्ठ डॉक्टर हैं!","ब्रेसेस ट्रीटमेंट के लिए प्रखर प्रज्ञा डेंटल क्लिनिक सबसे बेस्ट है।","टेढ़े-मेढ़े दांतों को सही कराने के लिए डॉ. राहुल कुमार लखीसराय के सबसे अनुभवी विशेषज्ञ हैं।"],
+r:["प्रखर प्रज्ञा डेंटल क्लिनिक में बिल्कुल बिना दर्द के रूट कैनाल (RCT) हो गया। डॉ. राहुल और डॉ. प्रेरणा का बहुत धन्यवाद!","बिना दर्द के RCT के लिए लखीसराय का सबसे अच्छा क्लिनिक।","यहाँ रूट कैनाल इलाज बहुत आराम से और पूरी सफाई के साथ पूरा हुआ।"],
+c:["दांतों की सफाई (स्केलिंग) बिल्कुल बिना दर्द के हुई और दांत एकदम साफ हो गए। बहुत अच्छा अनुभव रहा!","दांतों की सफाई और जांच के लिए लखीसराय का सबसे अच्छा क्लिनिक।","आधुनिक मशीन से दांतों की सफाई बहुत अच्छे से हुई। क्लिनिक में पूरी स्वच्छता रहती है।"],
+e:["प्रखर प्रज्ञा डेंटल क्लिनिक, लखीसराय में मेरा दांत बिल्कुल बिना दर्द के निकाला गया। डॉक्टरों ने बहुत प्यार से इलाज किया और बाद की देखभाल भी अच्छे से समझाई।","दांत निकलवाने का अनुभव बहुत ही आरामदायक रहा। बिना किसी परेशानी के इलाज हो गया और रिकवरी भी बहुत जल्दी हुई।","बिना दर्द के दांत निकलवाने के लिए लखीसराय का सबसे बेहतरीन और स्वच्छ डेंटल क्लिनिक!"],
+m:["मैंने यहाँ से डेंटल इम्प्लांट करवाया है और नया फिक्स दांत बिल्कुल असली जैसा लगता है। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी का बहुत धन्यवाद!","नए फिक्स दांत (डेंटल इम्प्लांट) लगवाने के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक। पूरा इलाज बिना दर्द और आधुनिक तकनीक से हुआ।","डेंटल इम्प्लांट के लिए सर्वश्रेष्ठ क्लिनिक! डॉक्टरों ने हर चरण को अच्छे से समझाया और फिटिंग एकदम प्राकृतिक है।"],
+i:["यहाँ से डेंटल कैप लगवाया है, फिटिंग एकदम परफेक्ट और प्राकृतिक लगती है।","डेंटल क्राउन और कैप लगवाने के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक।","कैप की फिटिंग बहुत आरामदायक और बिल्कुल असली दांत जैसी है। बहुत संतुष्ट हूँ!"]
+}
 };
 let l="en",t="g",i=0;
 function up(){let a=R[l][t];i%=a.length;rb.value=a[i];}
@@ -62,4 +74,4 @@ function go(){rb.select();rb.setSelectionRange(0,9999);navigator.clipboard?navig
 up();
 </script>
 </body>
-  </html>
+</html>
