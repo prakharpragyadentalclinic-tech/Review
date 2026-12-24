@@ -1,77 +1,770 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Review - Prakhar Pragya Dental Clinic</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:linear-gradient(135deg,#e0f2fe,#f0fdf4);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px}
-.c{background:#fff;width:100%;max-width:440px;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.1);padding:20px}
-.h{text-align:center;margin-bottom:14px}
-.t{font-size:19px;font-weight:800;color:#0f4c81}
-.s{font-size:12px;color:#64748b;margin-top:3px}
-.st{color:#f59e0b;font-size:20px;margin-top:5px}
-.l{font-size:13px;font-weight:700;color:#334155;margin:12px 0 6px;display:block}
-.g{display:flex;flex-wrap:wrap;gap:6px}
-.p{border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer}
-.p.a{background:#0284c7;color:#fff;border-color:#0284c7}
-textarea{width:100%;min-height:110px;margin-top:8px;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;background:#f8fafc}
-.b1{width:100%;margin-top:10px;padding:10px;border:1.5px solid #0284c7;background:#fff;color:#0284c7;border-radius:10px;font-weight:700;cursor:pointer}
-.b2{width:100%;margin-top:10px;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#0284c7,#0d9488);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
-#m{display:none;text-align:center;margin-top:8px;padding:7px;border-radius:8px;background:#dcfce7;color:#166534;font-size:13px;font-weight:600}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review – Prakhar Pragya Dental Clinic</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      background: linear-gradient(180deg, #dff3f9 0%, #f1f8fc 55%, #e6f4f8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 36px;
+      color: #1e293b;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 12px 32px rgba(11, 76, 107, 0.12);
+      border: 1px solid rgba(2, 132, 199, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .tooth-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    h1 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #0b4c6b;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .stars {
+      font-size: 1.38rem;
+      color: #f59e0b;
+      letter-spacing: 3px;
+      margin-top: 8px;
+      user-select: none;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      line-height: 1.25;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: #0284c7;
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 13px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #0f172a;
+      background: #f8fafc;
+      resize: vertical;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    textarea:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+    }
+
+    .tip {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.97rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0b4c6b;
+      border: 1.6px solid #0284c7;
+    }
+
+    .btn-secondary:hover {
+      background: #f0f9ff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-primary.copied {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+
+    .status {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #047857;
+      min-height: 18px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 360px) {
+      .card {
+        padding: 20px 15px 18px;
+      }
+      .chip {
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+      h1 {
+        font-size: 1.24rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="c">
-<div class="h"><div style="font-size:34px">🦷</div><div class="t">Prakhar Pragya Dental Clinic</div><div class="s">Dr. Rahul Kumar (MDS) &amp; Dr. Prerna Soni (MDS) • Lakhisarai</div><div class="st">★★★★★</div></div>
-<span class="l">1. Language / भाषा:</span>
-<div class="g" id="lg"><button class="p a" onclick="sl('en',this)">English</button><button class="p" onclick="sl('he',this)">Hinglish</button><button class="p" onclick="sl('hi',this)">हिंदी</button></div>
-<span class="l">2. Treatment / इलाज:</span>
-<div class="g" id="tr"><button class="p a" onclick="st('g',this)">Checkup</button><button class="p" onclick="st('b',this)">Braces</button><button class="p" onclick="st('r',this)">RCT</button><button class="p" onclick="st('c',this)">Cleaning</button><button class="p" onclick="st('e',this)">Extraction</button><button class="p" onclick="st('m',this)">Implant</button><button class="p" onclick="st('i',this)">Cap/Crown</button></div>
-<span class="l">3. Your Review:</span>
-<textarea id="rb"></textarea>
-<button class="b1" onclick="nx()">🔄 Generate New Review</button>
-<button class="b2" onclick="go()">📋 Copy Review &amp; Open Google</button>
-<div id="m">✅ Copied! Opening Google Reviews...</div>
-</div>
-<script>
-const U="https://g.page/r/CdXzDiiiC6CJEBM/review";
-const R={
-en:{
-g:["Best dental clinic in Lakhisarai! Dr. Rahul Kumar and Dr. Prerna Soni are very polite, experienced, and provide painless treatment. Clean and hygienic clinic!","Wonderful experience at Prakhar Pragya Dental Clinic. Honest advice, modern equipment, and very caring doctors. Highly recommended!","Very satisfied with my dental checkup here. Both MDS doctors explain everything clearly and maintain top hygiene."],
-b:["Got my braces treatment from Dr. Rahul Kumar (MDS Orthodontics). Amazing results and very smooth, painless visits. Best orthodontist in Lakhisarai!","Highly recommend Prakhar Pragya Dental Clinic for braces and teeth alignment. Very professional specialist care.","Best place in Lakhisarai for braces and aligners. Dr. Rahul Kumar handles every step with great care and precision."],
-r:["Completely painless Root Canal Treatment at Prakhar Pragya Dental Clinic! Thank you Dr. Rahul Kumar and Dr. Prerna Soni for such gentle care.","Best clinic in Lakhisarai for painless RCT. Very clean setup and polite doctors.","Got my root canal done here without any pain or discomfort. Truly the best dental clinic in Lakhisarai!"],
-c:["Very gentle and thorough teeth cleaning/scaling. My teeth feel super fresh and clean. Best dental clinic in Lakhisarai!","Quick, painless scaling and great oral hygiene tips from Dr. Prerna Soni and Dr. Rahul Kumar.","Best experience for ultrasonic teeth cleaning. Very hygienic clinic and friendly doctors."],
-e:["Had a completely painless tooth extraction at Prakhar Pragya Dental Clinic, Lakhisarai. The doctors were very gentle and explained all aftercare steps clearly.","Very smooth and comfortable tooth extraction experience! Proper anaesthesia, clean setup, and caring doctors made it completely stress-free.","Got my damaged tooth extracted here with zero hassle and fast recovery. Best dental clinic in Lakhisarai for painless tooth extraction!"],
-m:["Very happy with my dental implant treatment at Prakhar Pragya Dental Clinic, Lakhisarai. Everything was explained patiently and the final tooth feels completely natural!","Got my missing tooth replaced with a dental implant here. Both the implant placement and final crown fitting were painless and handled with great care.","Best clinic in Lakhisarai for dental implants! Modern equipment, strict hygiene, and skilled MDS specialists."],
-i:["Got my dental cap/crown here. Perfect natural fitting and painless procedure. Very happy with Prakhar Pragya Dental Clinic!","Best clinic in Lakhisarai for zirconia and ceramic dental crowns. Natural look and very comfortable bite.","Very neat and accurate dental cap fitting by Dr. Rahul Kumar and Dr. Prerna Soni. Highly recommended!"]
-},
-he:{
-g:["Prakhar Pragya Dental Clinic, Lakhisarai mein bahut hi achha experience raha. Dr. Rahul Kumar aur Dr. Prerna Soni bina dard ke ilaaj karte hain. Best dental clinic!","Lakhisarai ka sabse bharosemand aur saaf-suthra dental clinic. Dono MDS doctors bahut pyaar se samjhate hain.","Dental checkup aur ilaaj ke liye Lakhisarai ki sabse best jagah. Modern machines aur bahut achha staff hai."],
-b:["Maine Dr. Rahul Kumar (MDS Orthodontics) se braces lagwaye hain. Bahut badhiya result mila. Tedhe-medhe daanton ke liye Lakhisarai ke best doctor hain!","Braces treatment ke liye Prakhar Pragya Dental Clinic sabse best hai. Bilkul dard nahi hota.","Tedhe-medhe daant seedhe karwane ke liye Dr. Rahul Kumar sabse best specialist hain. Bahut achha experience raha!"],
-r:["Mujhe RCT se bahut darr lagta tha, par yahan bilkul bina dard ke Root Canal ho gaya. Dr. Rahul aur Dr. Prerna ka bahut shukriya!","Painless RCT ke liye Lakhisarai ka best clinic. Poori safai aur modern machines hain.","Yahan root canal bilkul aaram se aur bina dard ke complete hua. Highly recommended!"],
-c:["Daant ki safai (scaling) bilkul bina dard ke hui aur daant ekdum chamak gaye. Bahut achha experience raha!","Teeth cleaning aur checkup ke liye Lakhisarai mein sabse sahi jagah.","Ultrasonic machine se daanton ki safai bahut achhe se hui. Clinic bhi bahut clean hai."],
-e:["Mujhe daant nikalwane se bahut darr lagta tha, par Prakhar Pragya Dental Clinic mein bilkul bina dard ke tooth extraction ho gaya. Bahut achha experience raha!","Yahan daant nikalwane ka ilaaj bahut aaram se aur safai se hua. Doctors ne baad ki care bhi achhe se samjhai.","Painless tooth extraction ke liye Lakhisarai ka sabse best clinic. Jaldi recovery ho gayi aur koi dikkat nahi hui!"],
-m:["Maine yahan se dental implant karwaya hai aur naya daant bilkul asli jaisa lagta hai. Dr. Rahul Kumar aur Dr. Prerna Soni ka bahut shukriya!","Khoye hue daant ki jagah fixed dental implant lagwane ke liye Lakhisarai ka sabse bharosemand clinic. Bilkul painless procedure raha.","Dental implant treatment ke liye best clinic! Har step ko achhe se samjhaya gaya aur fitting ekdum perfect hai."],
-i:["Yahan se dental cap lagwaya hai, fitting ekdum perfect aur natural lagti hai. Highly recommended!","Dental crown aur cap ke liye Lakhisarai ka sabse bharosemand clinic. Bilkul asli daant jaisa feel hota hai.","Cap fitting bilkul bina dard ke aur bahut safai se hui. Bahut khush hoon!"]
-},
-hi:{
-g:["प्रखर प्रज्ञा डेंटल क्लिनिक, लखीसराय में मेरा अनुभव बहुत शानदार रहा। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी बिना दर्द के बेहतरीन इलाज करते हैं।","लखीसराय का सबसे अच्छा और स्वच्छ डेंटल क्लिनिक। यहाँ आधुनिक मशीनों से आराम से इलाज होता है।","दांतों की जांच और इलाज के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक। दोनों MDS डॉक्टर बहुत अच्छे से समझाते हैं।"],
-b:["मैंने डॉ. राहुल कुमार (MDS ऑर्थोडोंटिक्स) से ब्रेसेस लगवाए हैं। बहुत ही बेहतरीन परिणाम मिला है। टेढ़े-मेढ़े दांतों के लिए सर्वश्रेष्ठ डॉक्टर हैं!","ब्रेसेस ट्रीटमेंट के लिए प्रखर प्रज्ञा डेंटल क्लिनिक सबसे बेस्ट है।","टेढ़े-मेढ़े दांतों को सही कराने के लिए डॉ. राहुल कुमार लखीसराय के सबसे अनुभवी विशेषज्ञ हैं।"],
-r:["प्रखर प्रज्ञा डेंटल क्लिनिक में बिल्कुल बिना दर्द के रूट कैनाल (RCT) हो गया। डॉ. राहुल और डॉ. प्रेरणा का बहुत धन्यवाद!","बिना दर्द के RCT के लिए लखीसराय का सबसे अच्छा क्लिनिक।","यहाँ रूट कैनाल इलाज बहुत आराम से और पूरी सफाई के साथ पूरा हुआ।"],
-c:["दांतों की सफाई (स्केलिंग) बिल्कुल बिना दर्द के हुई और दांत एकदम साफ हो गए। बहुत अच्छा अनुभव रहा!","दांतों की सफाई और जांच के लिए लखीसराय का सबसे अच्छा क्लिनिक।","आधुनिक मशीन से दांतों की सफाई बहुत अच्छे से हुई। क्लिनिक में पूरी स्वच्छता रहती है।"],
-e:["प्रखर प्रज्ञा डेंटल क्लिनिक, लखीसराय में मेरा दांत बिल्कुल बिना दर्द के निकाला गया। डॉक्टरों ने बहुत प्यार से इलाज किया और बाद की देखभाल भी अच्छे से समझाई।","दांत निकलवाने का अनुभव बहुत ही आरामदायक रहा। बिना किसी परेशानी के इलाज हो गया और रिकवरी भी बहुत जल्दी हुई।","बिना दर्द के दांत निकलवाने के लिए लखीसराय का सबसे बेहतरीन और स्वच्छ डेंटल क्लिनिक!"],
-m:["मैंने यहाँ से डेंटल इम्प्लांट करवाया है और नया फिक्स दांत बिल्कुल असली जैसा लगता है। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी का बहुत धन्यवाद!","नए फिक्स दांत (डेंटल इम्प्लांट) लगवाने के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक। पूरा इलाज बिना दर्द और आधुनिक तकनीक से हुआ।","डेंटल इम्प्लांट के लिए सर्वश्रेष्ठ क्लिनिक! डॉक्टरों ने हर चरण को अच्छे से समझाया और फिटिंग एकदम प्राकृतिक है।"],
-i:["यहाँ से डेंटल कैप लगवाया है, फिटिंग एकदम परफेक्ट और प्राकृतिक लगती है।","डेंटल क्राउन और कैप लगवाने के लिए लखीसराय का सबसे भरोसेमंद क्लिनिक।","कैप की फिटिंग बहुत आरामदायक और बिल्कुल असली दांत जैसी है। बहुत संतुष्ट हूँ!"]
-}
-};
-let l="en",t="g",i=0;
-function up(){let a=R[l][t];i%=a.length;rb.value=a[i];}
-function sl(x,b){l=x;i=0;lg.querySelectorAll('.p').forEach(e=>e.classList.remove('a'));b.classList.add('a');up();}
-function st(x,b){t=x;i=0;tr.querySelectorAll('.p').forEach(e=>e.classList.remove('a'));b.classList.add('a');up();}
-function nx(){i++;up();}
-function go(){rb.select();rb.setSelectionRange(0,9999);navigator.clipboard?navigator.clipboard.writeText(rb.value):document.execCommand('copy');m.style.display='block';setTimeout(()=>location.href=U,600);}
-up();
-</script>
+  <main class="card">
+    <header class="header">
+      <div class="logo-wrap" aria-hidden="true">
+        <svg class="tooth-icon" viewBox="0 0 64 64" fill="none">
+          <path d="M21 10C13.5 10 9 15.5 9 23.5C9 31.5 13 38 15.5 46.5C17 51.5 19.5 55 22.8 55C26 55 27.5 49.5 28.5 44.5C29.4 40 30.2 38.5 32 38.5C33.8 38.5 34.6 40 35.5 44.5C36.5 49.5 38 55 41.2 55C44.5 55 47 51.5 48.5 46.5C51 38 55 31.5 55 23.5C55 15.5 50.5 10 43 10C38.5 10 35.2 12.2 32 12.2C28.8 12.2 25.5 10 21 10Z" fill="#dce7ee" stroke="#94b0c2" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M21 16.5C17.2 16.5 15 19.2 15 23.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Prakhar Pragya Dental Clinic</h1>
+      <p class="subtitle">Dr. Rahul Kumar (MDS) &amp; Dr. Prerna Soni (MDS) &bull; Lakhisarai</p>
+      <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    </header>
+
+    <section class="section">
+      <span class="label">1. Language / &#2349;&#2366;&#2359;&#2366;:</span>
+      <div class="chip-group" id="langButtons">
+        <button type="button" class="chip active" data-lang="en">English</button>
+        <button type="button" class="chip" data-lang="hinglish">Hinglish</button>
+        <button type="button" class="chip" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="label">2. Treatment / &#2311;&#2354;&#2366;&#2332;:</span>
+      <div class="chip-group" id="treatmentButtons"></div>
+    </section>
+
+    <section class="section">
+      <label class="label" for="reviewBox">3. Your Review:</label>
+      <textarea id="reviewBox" rows="5"></textarea>
+      <p class="tip" id="tipText">Tip: Feel free to edit 1–2 words in your own words before posting.</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="newReviewBtn">
+        <span>&#128260;</span>
+        <span id="newReviewLabel">Generate New Review</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="copyOpenBtn">
+        <span>&#128203;</span>
+        <span id="copyOpenLabel">Copy Review &amp; Open Google</span>
+      </button>
+      <p class="status" id="statusMsg" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <script>
+    const GOOGLE_REVIEW_URL = "https://g.page/r/CdXzDiiiC6CJEBM/review";
+
+    const TREATMENTS = [
+      { id: "checkup", label: { en: "Checkup", hinglish: "Checkup", hi: "जांच (Checkup)" } },
+      { id: "braces", label: { en: "Braces", hinglish: "Braces", hi: "ब्रेसेस (Braces)" } },
+      { id: "aligners", label: { en: "Aligners", hinglish: "Aligners", hi: "अलाइनर्स (Aligners)" } },
+      { id: "rct", label: { en: "RCT", hinglish: "RCT", hi: "आरसीटी (RCT)" } },
+      { id: "cleaning", label: { en: "Cleaning", hinglish: "Cleaning", hi: "सफाई (Cleaning)" } },
+      { id: "extraction", label: { en: "Extraction", hinglish: "Extraction", hi: "दांत निकलवाना" } },
+      { id: "implant", label: { en: "Implant", hinglish: "Implant", hi: "इम्प्लांट (Implant)" } },
+      { id: "crown", label: { en: "Cap/Crown", hinglish: "Cap/Crown", hi: "कैप / क्राउन" } },
+      { id: "smile", label: { en: "Smile & Whitening", hinglish: "Smile & Whitening", hi: "स्माइल / वाइटनिंग" } },
+      { id: "kids", label: { en: "Kids Dental", hinglish: "Kids Dental", hi: "बच्चों के दांत" } },
+      { id: "denture", label: { en: "Denture", hinglish: "Denture", hi: "बत्तीसी (Denture)" } },
+      { id: "filling", label: { en: "Filling", hinglish: "Filling", hi: "फिलिंग (Filling)" } }
+    ];
+
+    const UI_TEXT = {
+      en: {
+        tip: "Tip: Feel free to edit 1–2 words in your own words before posting.",
+        newBtn: "Generate New Review",
+        copyBtn: "Copy Review & Open Google",
+        copiedBtn: "Copied! Opening Google...",
+        status: "Review copied. Paste it on the Google review page!"
+      },
+      hinglish: {
+        tip: "Tip: Post karne se pehle apne hisab se 1–2 shabd badal lein.",
+        newBtn: "Generate New Review",
+        copyBtn: "Copy Review & Open Google",
+        copiedBtn: "Copy ho gaya! Google khul raha hai...",
+        status: "Review copy ho gaya hai. Google page par paste kar dein!"
+      },
+      hi: {
+        tip: "सुझाव: पोस्ट करने से पहले अपने अनुसार 1–2 शब्द बदल सकते हैं।",
+        newBtn: "नया रिव्यू बनाएं",
+        copyBtn: "कॉपी करें और Google खोलें",
+        copiedBtn: "कॉपी हो गया! Google खुल रहा है...",
+        status: "रिव्यू कॉपी हो गया है। Google पेज पर पेस्ट कर दें!"
+      }
+    };
+
+    const REVIEWS = {
+      en: {
+        checkup: [
+          "Best dental clinic in Lakhisarai! Dr. Rahul Kumar (MDS) and Dr. Prerna Soni (MDS) gave a very thorough checkup and clear advice. Clean and hygienic clinic with reliable dental care.",
+          "Visited Dr. Rahul Kumar for my dental checkup and was impressed by the calm explanation and painless examination. Definitely a dependable dr in Lakhisarai.",
+          "Had my consultation and digital X-ray (RVG) with Dr. Prerna Soni. Latest equipment, clear diagnosis, and no unnecessary procedures suggested. Truly reliable dental care.",
+          "Came for a Sunday checkup and received great attention despite the busy day. The polite team and doctors make patients feel completely comfortable.",
+          "Very hygienic clinic near HDFC Bank, Naya Bazar, Lakhisarai. Modern equipment, transparent guidance, and smooth appointment handling from start to finish.",
+          "Great experience during my Sunday OPD consultation. Friendly staff, neat clinic setup, and honest treatment plan. Happy to recommend this clinic to family."
+        ],
+        braces: [
+          "Starting my orthodontic treatment with Dr. Rahul Kumar (MDS Orthodontics) and Dr. Prerna Soni was the best decision. Polite team, clear steps, and very hygienic clinic in Lakhisarai.",
+          "Dr. Rahul Kumar handles braces and orthodontic treatment with great skill and patience. Every adjustment feels smooth and well explained. Top dr in Lakhisarai for braces!",
+          "My digital X-ray checkup with Dr. Prerna Soni and orthodontic treatment plan by Dr. Rahul Kumar were completely seamless. Latest equipment and reliable dental care throughout.",
+          "My crooked teeth are aligning so well after getting braces here. The doctors and polite team always check on comfort during every monthly visit.",
+          "Best place for braces near Bazar Samiti, Naya Bazar, Lakhisarai. Well-maintained sterilization, modern setup, and genuine orthodontic care without hidden charges.",
+          "Very satisfied with my braces progress. Almost painless tightening sessions, supportive staff, and flexible follow-up slots including Sunday consultation."
+        ],
+        aligners: [
+          "Got clear aligners here under Dr. Rahul Kumar (MDS Orthodontics) and Dr. Prerna Soni. Very comfortable orthodontic treatment with a hygienic clinic environment and reliable dental care.",
+          "Dr. Rahul Kumar explained every stage of my clear aligner journey clearly. Almost invisible, easy to wear, and great results so far. Best dentist in Lakhisarai for orthodontics.",
+          "Impressed by the latest equipment used for my orthodontic treatment planning. Dr. Rahul Kumar and the polite team make every aligner checkup quick and comfortable.",
+          "Switched to clear aligners for my teeth gap and it fits my daily routine smoothly. Friendly staff, proper follow-ups, and clean treatment rooms.",
+          "If you want comfortable clear aligners in Naya Bazar, Lakhisarai, Prakhar Pragya Dental Clinic is a reliable choice. Great guidance near HDFC Bank.",
+          "Clear aligners here feel light, painless, and natural. Very happy with the orthodontic care and honest advice provided by the team."
+        ],
+        rct: [
+          "Had a painless root canal treatment (RCT) done by Dr. Rahul Kumar and Dr. Prerna Soni. Clean, hygienic clinic with reliable dental care in Lakhisarai.",
+          "I was terrified of RCT, but Dr. Rahul Kumar completed it gently with digital X-ray (RVG) guidance. Hardly felt any discomfort—truly a skilled dr in Lakhisarai.",
+          "Dr. Prerna Soni diagnosed my tooth pain accurately using the latest equipment and guided the complete care calmly. The clinic stayed spotless and reassuring.",
+          "Got my molar saved through RCT without pain. The polite team checks in patiently and makes sure you stay relaxed throughout the sitting.",
+          "Very trustworthy place for root canal treatment opposite Soniya Pokhar, Naya Bazar. Modern instruments, strict hygiene, and fair consultation.",
+          "My severe toothache was relieved right from the first RCT visit. Smooth painless treatment and caring follow-up. Highly recommended in Lakhisarai."
+        ],
+        cleaning: [
+          "Got ultrasonic teeth cleaning and polishing done here. Both Dr. Rahul Kumar and Dr. Prerna Soni are gentle, thorough, and maintain a very hygienic clinic.",
+          "My teeth stains and tartar were cleared smoothly by Dr. Rahul Kumar without hurting my gums. Clean setup and reliable dental care in Lakhisarai.",
+          "Dr. Prerna Soni checked my gum health carefully before scaling and explained proper brushing habits clearly. Very patient and informative visit.",
+          "Quick and painless scaling and polishing session. The latest equipment made it super comfortable, and the polite team kept everything well organized.",
+          "Noticeable difference right after teeth cleaning at Mishra Market, Naya Bazar. Fresh feeling, gentle handling, and spotless dental chairs.",
+          "Best dental clinic in Lakhisarai for routine teeth cleaning. Reasonable care, hygienic instruments, and zero discomfort during the whole session."
+        ],
+        extraction: [
+          "My tooth extraction went much smoother than expected thanks to Dr. Rahul Kumar and Dr. Prerna Soni. Truly painless treatment and a very hygienic clinic.",
+          "Dr. Rahul Kumar removed my damaged wisdom tooth carefully with minimal swelling and clear aftercare instructions. Dependable dr in Lakhisarai for dental procedures.",
+          "Got proper digital X-ray (RVG) assessment from Dr. Prerna Soni before the extraction, which made me feel very safe. Calm explanation and gentle approach.",
+          "Had a painless extraction and quick healing. The polite team gave clear post-procedure guidance and stayed very supportive throughout.",
+          "Very neat clinic near HDFC Bank in Lakhisarai. Sterilized tools, latest equipment, and reliable dental care made my tooth removal stress-free.",
+          "Was really nervous before my extraction, but the doctors finished it gently and fast. Comfortable recovery and great overall experience."
+        ],
+        implant: [
+          "Got my dental implants placed at Prakhar Pragya Dental Clinic with Dr. Rahul Kumar and Dr. Prerna Soni. Latest equipment, hygienic clinic, and very reliable dental care.",
+          "Dr. Rahul Kumar explained every step of my dental implant procedure clearly. Natural look, strong chewing comfort, and well-managed pain control.",
+          "From digital X-ray evaluation by Dr. Prerna Soni to final tooth fixing, every stage was smooth and transparent. Great planning and precision.",
+          "Extremely happy with my dental implants—they feel just like natural teeth. The doctors and polite team guided me warmly at every visit.",
+          "Best place for dental implants in Lakhisarai, right near Bazar Samiti, Naya Bazar. Strict hygiene standards, modern machinery, and trustworthy follow-ups.",
+          "Eating comfortably again after getting my dental implant here. Almost painless treatment and honest guidance from start to finish."
+        ],
+        crown: [
+          "Got a zirconia dental cap/crown done with Dr. Rahul Kumar and Dr. Prerna Soni. Exact shade match, comfortable bite, and clean, hygienic clinic.",
+          "Dr. Rahul Kumar made sure my dental crown fitted smoothly without any rough edge. Looks completely natural and feels sturdy while chewing.",
+          "Very satisfied with my dental cap placement and digital assessment with Dr. Prerna Soni. Transparent advice between PFM and zirconia options.",
+          "The latest equipment and skilled doctors gave me a natural-looking crown in minimal visits. The polite team coordinated every appointment well.",
+          "Got my front tooth cap done at Naya Bazar, Lakhisarai—nobody can even tell it is a crown! Reliable dental care and neat finishing.",
+          "Painless crown fitting and perfect comfort from day one. Truly dependable dental clinic in Lakhisarai for caps and restorations."
+        ],
+        smile: [
+          "My smile makeover and teeth whitening here gave me so much confidence! Thanks to Dr. Rahul Kumar and Dr. Prerna Soni for the natural, gentle result.",
+          "Dr. Rahul Kumar planned my smile makeover carefully to match my facial features. Very happy with the subtle, bright finish and hygienic clinic.",
+          "Consulted Dr. Prerna Soni for teeth whitening and sensitivity checks before the session. Honest advice, safe procedure, and clean setup.",
+          "Loved my teeth whitening result—noticeably brighter teeth without harsh sensitivity. The polite team and latest equipment made the visit easy.",
+          "If you are looking for a smile makeover in Lakhisarai, this clinic near HDFC Bank, Naya Bazar delivers reliable dental care and tasteful results.",
+          "Simple, painless teeth whitening and great smile improvement. My family immediately noticed the fresh, confident look!"
+        ],
+        kids: [
+          "Brought my child for a dental checkup with Dr. Rahul Kumar and Dr. Prerna Soni. Both were wonderfully patient and made the clinic visit fun and painless.",
+          "Dr. Rahul Kumar handled my kid's cavity treatment gently so there were no tears at all. Very hygienic clinic and trustworthy pediatric care in Lakhisarai.",
+          "Dr. Prerna Soni explained preventive tooth care and brushing habits for children very clearly. Our child actually felt relaxed in the dental chair!",
+          "Brought our kid during Sunday checkup hours—the polite team kept him calm and smiling throughout. Great reliable dental care for families.",
+          "Best dental clinic in Naya Bazar, Lakhisarai for children's teeth. Clean, bright clinic, modern equipment, and gentle doctors who really understand kids.",
+          "Very happy with how gently the doctors treated my daughter's milk teeth. Zero fear, smooth care, and helpful guidance for parents."
+        ],
+        denture: [
+          "Got dentures made for my parents by Dr. Rahul Kumar and Dr. Prerna Soni. Comfortable fit, neat finishing, and very respectful, hygienic clinic.",
+          "Dr. Rahul Kumar took extra care with measurements so my father's denture fits securely without sores. Reliable dental care from an experienced dr in Lakhisarai.",
+          "My mother was guided patiently by Dr. Prerna Soni and the team through every denture trial. Clear instructions and comfortable chewing now.",
+          "The polite team treats senior citizens with so much warmth and patience. Very happy with the natural look and fit ofour family member's denture.",
+          "Great experience getting fixed and removable tooth replacement options explained near Bazar Samiti, Lakhisarai. Honest guidance and latest equipment.",
+          "My grandfather can finally enjoy meals comfortably again thanks to the well-fitted denture from Prakhar Pragya Dental Clinic. Truly grateful!"
+        ],
+        filling: [
+          "Got a tooth-colored cavity filling done by Dr. Rahul Kumar and Dr. Prerna Soni. Completely painless treatment and invisible, natural blending.",
+          "Dr. Rahul Kumar saved my decayed tooth with a quick, smooth composite filling. Hygienic clinic with reliable dental care in Lakhisarai.",
+          "Dr. Prerna Soni spotted the small cavity early using digital X-ray (RVG) and saved me from needing a bigger procedure later. Great care!",
+          "Fast, painless filling appointment with no waiting hassle. Latest equipment and a very polite team make routine visits super easy.",
+          "Got two tooth-colored fillings near HDFC Bank, Naya Bazar, Lakhisarai. Exact shade match and smooth bite comfort right after leaving.",
+          "Very satisfied with my cavity filling—neat finish, zero sensitivity, and fair pricing. Happy to recommend this clinic."
+        ]
+      },
+      hinglish: {
+        checkup: [
+          "Lakhisarai ka best dental clinic! Dr. Rahul Kumar (MDS) aur Dr. Prerna Soni (MDS) ne bahut dhyan se checkup kiya aur sahi salah di. Bilkul saaf-suthra aur hygienic clinic hai.",
+          "Dr. Rahul Kumar se apna dental checkup karwaya. Unhone bina jaldbazi ke sab samjhaya aur bilkul painless checkup hua. Lakhisarai mein bharosemand dr hain.",
+          "Dr. Prerna Soni ne digital X-ray (RVG) aur latest equipment se problem bilkul sahi pakad li. Koi extra ya faltu ilaaj nahi bataya, reliable dental care mili.",
+          "Sunday checkup mein aaya tha aur bheed ke bawajood doctors aur polite team ne bahut achhe se attend kiya. Poora staff helpful hai.",
+          "Naya Bazar, HDFC Bank ke paas bahut hi hygienic clinic hai. Modern machine, saaf environment aur seedhi-saaf jankari milti hai.",
+          "Sunday OPD consultation ka experience bahut achha raha. Aasani se checkup ho gaya aur sahi guidance mili. Family ke liye badhiya clinic hai."
+        ],
+        braces: [
+          "Braces aur orthodontic treatment ke liye Dr. Rahul Kumar (MDS Orthodontics) aur Dr. Prerna Soni ke paas aana sahi faisla raha. Polite team aur bahut hygienic clinic hai.",
+          "Dr. Rahul Kumar orthodontic treatment aur braces bahut bariki se karte hain. Har adjustment comfortable rehta hai. Lakhisarai mein braces ke liye best doctor!",
+          "Dr. Prerna Soni ne digital X-ray checkup aur Dr. Rahul Kumar ne poora braces plan bahut clearly samjhaya. Latest equipment aur reliable dental care hai.",
+          "Mere tedhe-medhe daant ab kaafi seedhe ho gaye hain. Har monthly visit par doctors aur polite team bahut dhyan se comfort poochhte hain.",
+          "Bazar Samiti, Naya Bazar ke paas braces ke liye sabse bharosemand jagah. Saaf instruments, modern setup aur bilkul fair guidance.",
+          "Braces tightening mein dard na ke barabar hota hai. Helpful staff aur Sunday consultation ki wajah se college ke saath follow-up easy rehta hai."
+        ],
+        aligners: [
+          "Clear aligners ka orthodontic treatment Dr. Rahul Kumar aur Dr. Prerna Soni ke clinic se karwaya. Bahut comfortable aur hygienic clinic experience raha.",
+          "Dr. Rahul Kumar ne clear aligners ka har step aasan bhasha mein samjhaya. Pehanne mein halke aur lagbhag invisible hain, result bhi badhiya dikh raha hai.",
+          "Orthodontic treatment ke liye yahan latest equipment use hota hai. Dr. Rahul Kumar aur unki polite team har visit par poora support dete hain.",
+          "Daanton ke gap ke liye clear aligners liye aur roz ke kaam mein koi dikkat nahi aati. Time par follow-up aur bahut neat clinic hai.",
+          "Lakhisarai ke Naya Bazar, HDFC Bank ke paas clear aligners chahiye to ye clinic bahut reliable hai. Badhiya guidance aur care milti hai.",
+          "Clear aligners bilkul painless aur natural feel dete hain. Yahan ki orthodontic care aur imaandar salah se bahut khush hoon."
+        ],
+        rct: [
+          "Dr. Rahul Kumar aur Dr. Prerna Soni se painless RCT karwaya. Bilkul dard nahi hua aur clinic bahut clean aur hygienic hai.",
+          "Mujhe RCT se bahut dar lagta tha, par Dr. Rahul Kumar ne digital X-ray (RVG) ki madad se bahut aaram se kar diya. Lakhisarai mein bahut experienced doctor hain.",
+          "Dr. Prerna Soni ne latest equipment se dard ki asli wajah sahi se dekhi aur shanti se poora process samjhaya. Kaafi bharosemand ilaaj mila.",
+          "Mera daant bina nikalwaye RCT se bach gaya. Polite team poora dhyan rakhti hai aur bilkul tension-free mahaul rehta hai.",
+          "Soniya Pokhar ke samne, Naya Bazar mein root canal treatment ke liye reliable dental care milti hai. Modern machines aur saaf safai top class hai.",
+          "Pehli sitting mein hi tez daant dard se aaram mil gaya. Painless treatment aur achha follow-up, Lakhisarai mein sabse accha experience."
+        ],
+        cleaning: [
+          "Ultrasonic teeth cleaning aur polishing karwayi. Dr. Rahul Kumar aur Dr. Prerna Soni ne bahut gently kaam kiya aur clinic poora hygienic hai.",
+          "Dr. Rahul Kumar ne bina masudon ko chot lagaye saare stains aur tartar saaf kar diye. Lakhisarai mein reliable dental care ke liye best jagah.",
+          "Dr. Prerna Soni ne cleaning se pehle gums check kiye aur daanton ki sahi dekhbhal ka tarika bataya. Bahut achha aur supportive experience raha.",
+          "Cleaning bahut jaldi aur bina dard ke ho gayi. Latest equipment ki wajah se discomfort nahi hua aur polite team ka vyavahar bahut accha hai.",
+          "Mishra Market, Naya Bazar mein teeth cleaning karwake daant bilkul fresh lag rahe hain. Saaf chairs aur achhi sanitization rakhte hain.",
+          "Routine cleaning ke liye Lakhisarai ka best dental clinic. Aaramdayak treatment aur sahi salah milti hai."
+        ],
+        extraction: [
+          "Dr. Rahul Kumar aur Dr. Prerna Soni ke paas mera tooth extraction bahut aaram se ho gaya. Bilkul painless treatment aur hygienic clinic mila.",
+          "Dr. Rahul Kumar ne mera wisdom tooth bahut savdhani se nikala. Sujan kam hui aur ghar ki care bhi clearly samjhai. Bharosemand dr in Lakhisarai.",
+          "Extraction se pehle Dr. Prerna Soni ne digital X-ray (RVG) dekh kar poori jankari di, jisse mera dar door ho gaya. Bahut calm aur gentle care thi.",
+          "Daant nikalwane mein bilkul dard nahi hua aur jaldi theek ho gaya. Polite team ne baad ki care ke baare mein bhi achhe se samjhaya.",
+          "HDFC Bank ke paas Lakhisarai mein sterilized tools aur latest equipment dekh kar bharosa bada. Bilkul tension-free extraction hua.",
+          "Pehle main kaafi ghabraya hua tha, par doctors ne bina takleef jaldi daant nikal diya. Recovery bhi smoothly ho gayi."
+        ],
+        implant: [
+          "Prakhar Pragya Dental Clinic mein Dr. Rahul Kumar aur Dr. Prerna Soni se dental implants karwaye. Latest equipment aur bahut hygienic clinic hai.",
+          "Dr. Rahul Kumar ne dental implant ka har step clearly bataya. Bilkul natural daant jaisa look aur mazbooti aayi hai, chabana aasan ho gaya.",
+          "Dr. Prerna Soni ke digital X-ray checkup se final implant fixing tak har cheez safai aur imandari se hui. Reliable dental care mili.",
+          "Apne dental implants se main bahut khush hoon—ekdam asli daant lagte hain. Doctors aur polite team ne har visit par achha support diya.",
+          "Bazar Samiti, Naya Bazar area mein dental implants ke liye sabse bharosemand clinic. Saaf-suthra mahaul aur modern machine hai.",
+          "Implant ke baad phir se aaram se khana kha pa raha hoon. Painless process aur sachchi salah shuru se ant tak mili."
+        ],
+        crown: [
+          "Dr. Rahul Kumar aur Dr. Prerna Soni se zirconia cap/crown lagwaya. Daant ka colour bilkul match karta hai aur clinic bahut hygienic hai.",
+          "Dr. Rahul Kumar ne cap ki fitting ekdam perfect di, koi chubhan ya ubhar nahi hai. Chabane mein bilkul natural aur strong feel hota hai.",
+          "Dr. Prerna Soni se digital checkup aur PFM vs zirconia crown ki sahi salah mili. Transparent jankari aur badhiya kaam hua.",
+          "Latest equipment aur polite team ki wajah se kam visits mein hi cap lag gayi. Finishing dekh kar bahut khushi hui.",
+          "Naya Bazar, Lakhisarai mein aage ke daant par cap lagwai—bilkul asli lagta hai! Reliable dental care aur achhi service.",
+          "Bilkul painless crown fitting hui aur pehle din se comfort mila. Dental cap ke liye Lakhisarai ka trustworthy clinic hai."
+        ],
+        smile: [
+          "Yahan se smile makeover aur teeth whitening karwai—mera confidence double ho gaya! Dr. Rahul Kumar aur Dr. Prerna Soni ka kaam bahut natural aur gentle hai.",
+          "Dr. Rahul Kumar ne chehre ke hisab se smile makeover plan kiya. Result bahut safai wala aur natural hai, clinic bhi super hygienic hai.",
+          "Teeth whitening se pehle Dr. Prerna Soni ne sensitivity check ki aur safe option bataya. Bahut honest advice mili.",
+          "Teeth whitening ke baad daant bina sensitivity ke chamak gaye. Polite team aur latest equipment ke saath poora visit smooth raha.",
+          "Lakhisarai mein HDFC Bank, Naya Bazar ke paas smile makeover chahiye to ye clinic reliable dental care aur badhiya result deta hai.",
+          "Aasan aur painless teeth whitening hui. Ghar walon ne turant farak notice kiya—bahut achha laga!"
+        ],
+        kids: [
+          "Apne bachche ke checkup ke liye Dr. Rahul Kumar aur Dr. Prerna Soni ke paas aaya tha. Dono ne bahut pyar aur dhairya se painless treatment kiya.",
+          "Dr. Rahul Kumar ne mere bete ki cavity ka ilaaj itne aaram se kiya ki wo bilkul nahi roya. Lakhisarai mein bachchon ke liye bharosemand clinic hai.",
+          "Dr. Prerna Soni ne bachchon ko brush karne aur daant saaf rakhne ka tarika bahut achhe se samjhaya. Bachcha bilkul comfortable raha!",
+          "Sunday checkup mein bachche ko leke gaye the. Polite team ne usko hasate hue shaant rakha—families ke liye reliable dental care hai.",
+          "Naya Bazar, Lakhisarai mein bachchon ke daant dikhane ke liye best clinic. Saaf-suthra mahaul, modern tools aur gentle doctors.",
+          "Beti ke doodh ke daant ka ilaaj bina darr ke smoothly ho gaya. Parents ko bhi bahut useful guidance di gayi."
+        ],
+        denture: [
+          "Parents ke liye denture (battisi) Dr. Rahul Kumar aur Dr. Prerna Soni se banwai. Fitting bahut aaramdayak hai aur clinic poora hygienic hai.",
+          "Dr. Rahul Kumar ne naap bahut bariki se liya, isliye papa ko chhale ya dheelepan ki shikayat nahi hui. Lakhisarai mein anubhavi doctor hain.",
+          "Mummy ke denture trial mein Dr. Prerna Soni aur team ne bahut dhairya dikhaya. Ab wo aaram se khana chaba pa rahi hain.",
+          "Polite team buzurg patients ka bahut samman aur pyar se khayal rakhti hai. Natural look aur fitting dekh kar poora parivar khush hai.",
+          "Bazar Samiti, Lakhisarai ke paas fixed aur removable denture dono ke option ache se samjhaye gaye. Latest equipment aur reliable care hai.",
+          "Dadaji phir se apne pasand ka khana aaram se kha pa rahe hain. Prakhar Pragya Dental Clinic ki team ko dil se dhanyawad!"
+        ],
+        filling: [
+          "Dr. Rahul Kumar aur Dr. Prerna Soni se daant ke rang ki cavity filling karwai. Bilkul painless treatment aur ekdam natural finishing mili.",
+          "Dr. Rahul Kumar ne jaldi aur aaram se composite filling karke mera daant bacha liya. Clean aur hygienic clinic hai.",
+          "Dr. Prerna Soni ne digital X-ray (RVG) se chhoti cavity shuru mein hi pakad li, jisse bada ilaaj bach gaya. Bahut sahi checkup hua.",
+          "Bina zyada intezar ke jaldi aur bina dard ke filling ho gayi. Latest equipment aur polite team se experience easy raha.",
+          "HDFC Bank, Naya Bazar, Lakhisarai mein do fillings karwai. Shade ekdam match hai aur bite bilkul smooth lag raha hai.",
+          "Cavity filling ke baad koi sensitivity nahi hai aur finishing bahut saaf hai. Reasonable aur reliable dental care!"
+        ]
+      },hi: {
+        checkup: [
+          "लखीसराय का बेहतरीन डेंटल क्लिनिक! डॉ. राहुल कुमार (MDS) और डॉ. प्रेरणा सोनी (MDS) ने बहुत ध्यान से जांच की और सही सलाह दी। क्लिनिक बहुत साफ़ और हाइजीनिक है।",
+          "डॉ. राहुल कुमार से दांतों की जांच करवाई। उन्होंने शांत मन से हर बात समझाई और बिना दर्द के जांच हुई। लखीसराय में भरोसेमंद डॉक्टर हैं।",
+          "डॉ. प्रेरणा सोनी ने डिजिटल एक्स-रे (RVG) और आधुनिक उपकरणों से समस्या की सही पहचान की। कोई अनावश्यक इलाज नहीं बताया गया।",
+          "रविवार (Sunday) के चेकअप में आने पर भी डॉक्टरों और विनम्र टीम ने बहुत अच्छे से ध्यान दिया। पूरा स्टाफ सहयोगी है।",
+          "नया बाजार, HDFC बैंक के पास यह बहुत ही साफ़-सुथरा और हाइजीनिक क्लिनिक है। लेटेस्ट इक्विपमेंट और भरोसेमंद डेंटल केयर मिलती है।",
+          "संडे ओपीडी (Sunday OPD) का अनुभव बहुत अच्छा रहा। समय पर जांच हो गई और सही मार्गदर्शन मिला। पूरे परिवार के लिए बढ़िया क्लिनिक है।"
+        ],
+        braces: [
+          "ब्रेसेस और ऑर्थोडॉन्टिक ट्रीटमेंट के लिए डॉ. राहुल कुमार (MDS ऑर्थोडॉन्टिक्स) और डॉ. प्रेरणा सोनी के पास आना सबसे अच्छा निर्णय रहा। विनम्र टीम और हाइजीनिक क्लिनिक है।",
+          "डॉ. राहुल कुमार ब्रेसेस का इलाज बहुत कुशलता और धैर्य से करते हैं। हर बार वायर टाइट करने का अनुभव आरामदायक रहता है।",
+          "डॉ. प्रेरणा सोनी के डिजिटल एक्स-रे चेकअप और डॉ. राहुल कुमार के ऑर्थोडॉन्टिक ट्रीटमेंट प्लान से सब कुछ स्पष्ट रहा। आधुनिक उपकरण और भरोसेमंद केयर मिली।",
+          "मेरे टेढ़े-मेढ़े दांत अब काफ़ी सीधे हो गए हैं। हर महीने की विज़िट पर डॉक्टर और स्टाफ मरीज़ की सुविधा का पूरा ध्यान रखते हैं।",
+          "बाज़ार समिति, नया बाजार के पास ब्रेसेस के लिए बहुत विश्वसनीय जगह। साफ़ उपकरण और पारदर्शी इलाज की सुविधा उपलब्ध है।",
+          "ब्रेसेस एडजस्टमेंट में दर्द न के बराबर होता है। सहयोगी टीम और रविवार की सलाह सुविधा के कारण फॉलो-अप बहुत आसान रहता है।"
+        ],
+        aligners: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी के क्लिनिक से क्लियर अलाइनर्स का ऑर्थोडॉन्टिक ट्रीटमेंट कराया। बहुत आरामदायक और हाइजीनिक अनुभव रहा।",
+          "डॉ. राहुल कुमार ने क्लियर अलाइनर्स की पूरी प्रक्रिया सरल भाषा में समझाई। पहनने में हल्के और लगभग अदृश्य हैं, परिणाम भी अच्छा आ रहा है।",
+          "ऑर्थोडॉन्टिक इलाज के लिए यहां लेटेस्ट इक्विपमेंट का उपयोग होता है। डॉ. राहुल कुमार और विनम्र टीम हर चेकअप में पूरा सहयोग देते हैं।",
+          "दांतों के गैप के लिए क्लियर अलाइनर्स लिए और रोज़मर्रा के कामों में कोई परेशानी नहीं होती। समय पर फॉलो-अप और साफ़ क्लिनिक है।",
+          "नया बाजार, HDFC बैंक, लखीसराय के पास क्लियर अलाइनर्स के लिए यह क्लिनिक बहुत भरोसेमंद है। उचित मार्गदर्शन और देखभाल मिलती है।",
+          "क्लियर अलाइनर्स बिना दर्द के आरामदायक और प्राकृतिक लगते हैं। यहां की ऑर्थोडॉन्टिक केयर से मैं बहुत संतुष्ट हूं।"
+        ],
+        rct: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी से बिना दर्द के आरसीटी (RCT) कराया। क्लिनिक बहुत साफ़ और हाइजीनिक है तथा भरोसेमंद इलाज मिला।",
+          "मुझे आरसीटी से बहुत डर लगता था, लेकिन डॉ. राहुल कुमार ने डिजिटल एक्स-रे (RVG) की मदद से बहुत आसानी से पूरा किया।",
+          "डॉ. प्रेरणा सोनी ने आधुनिक उपकरणों से दर्द का सही कारण पहचाना और शांति से पूरा उपचार समझाया। बहुत संतोषजनक अनुभव रहा।",
+          "मेरा दांत आरसीटी से सुरक्षित बच गया। विनम्र और सहयोगी टीम पूरे समय मरीज़ को आराम और विश्वास का माहौल देती है।",
+          "सोनिया पोखर के सामने, नया बाजार में रूट कैनाल ट्रीटमेंट के लिए भरोसेमंद डेंटल केयर मिलती है। साफ़-सफ़ाई और स्टेरिलाइजेशन बहुत अच्छा है।",
+          "पहली ही विज़िट में तेज़ दांत दर्द से राहत मिल गई। बिना दर्द का इलाज और अच्छा फॉलो-अप मिला।"
+        ],
+        cleaning: [
+          "अल्ट्रासोनिक दांतों की सफ़ाई (स्केलिंग और पॉलिशिंग) कराई। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी ने बहुत कोमलता से काम किया और क्लिनिक हाइजीनिक है।",
+          "डॉ. राहुल कुमार ने बिना मसूड़ों को चोट पहुंचाए दांतों के दाग और गंदगी साफ़ कर दी। लखीसराय में भरोसेमंद डेंटल केयर मिली।",
+          "डॉ. प्रेरणा सोनी ने सफ़ाई से पहले मसूड़ों की जांच की और सही ब्रशिंग के तरीके बताए। बहुत जानकारीपूर्ण विज़िट रही।",
+          "दांतों की सफ़ाई बहुत जल्दी और बिना दर्द के हो गई। लेटेस्ट इक्विपमेंट और विनम्र टीम के कारण बहुत आराम रहा।",
+          "मिश्रा मार्केट, नया बाजार में सफ़ाई कराने के बाद दांत बहुत ताज़ा और साफ़ लग रहे हैं। स्वच्छ व्यवस्था और आधुनिक मशीनें हैं।",
+          "नियमित दांतों की सफ़ाई के लिए लखीसराय का बेहतरीन क्लिनिक। आरामदायक प्रक्रिया और उचित परामर्श मिलता है।"
+        ],hi: {
+        checkup: [
+          "लखीसराय का बेहतरीन डेंटल क्लिनिक! डॉ. राहुल कुमार (MDS) और डॉ. प्रेरणा सोनी (MDS) ने बहुत ध्यान से जांच की और सही सलाह दी। क्लिनिक बहुत साफ़ और हाइजीनिक है।",
+          "डॉ. राहुल कुमार से दांतों की जांच करवाई। उन्होंने शांत मन से हर बात समझाई और बिना दर्द के जांच हुई। लखीसराय में भरोसेमंद डॉक्टर हैं।",
+          "डॉ. प्रेरणा सोनी ने डिजिटल एक्स-रे (RVG) और आधुनिक उपकरणों से समस्या की सही पहचान की। कोई अनावश्यक इलाज नहीं बताया गया।",
+          "रविवार (Sunday) के चेकअप में आने पर भी डॉक्टरों और विनम्र टीम ने बहुत अच्छे से ध्यान दिया। पूरा स्टाफ सहयोगी है।",
+          "नया बाजार, HDFC बैंक के पास यह बहुत ही साफ़-सुथरा और हाइजीनिक क्लिनिक है। लेटेस्ट इक्विपमेंट और भरोसेमंद डेंटल केयर मिलती है।",
+          "संडे ओपीडी (Sunday OPD) का अनुभव बहुत अच्छा रहा। समय पर जांच हो गई और सही मार्गदर्शन मिला। पूरे परिवार के लिए बढ़िया क्लिनिक है।"
+        ],
+        braces: [
+          "ब्रेसेस और ऑर्थोडॉन्टिक ट्रीटमेंट के लिए डॉ. राहुल कुमार (MDS ऑर्थोडॉन्टिक्स) और डॉ. प्रेरणा सोनी के पास आना सबसे अच्छा निर्णय रहा। विनम्र टीम और हाइजीनिक क्लिनिक है।",
+          "डॉ. राहुल कुमार ब्रेसेस का इलाज बहुत कुशलता और धैर्य से करते हैं। हर बार वायर टाइट करने का अनुभव आरामदायक रहता है।",
+          "डॉ. प्रेरणा सोनी के डिजिटल एक्स-रे चेकअप और डॉ. राहुल कुमार के ऑर्थोडॉन्टिक ट्रीटमेंट प्लान से सब कुछ स्पष्ट रहा। आधुनिक उपकरण और भरोसेमंद केयर मिली।",
+          "मेरे टेढ़े-मेढ़े दांत अब काफ़ी सीधे हो गए हैं। हर महीने की विज़िट पर डॉक्टर और स्टाफ मरीज़ की सुविधा का पूरा ध्यान रखते हैं।",
+          "बाज़ार समिति, नया बाजार के पास ब्रेसेस के लिए बहुत विश्वसनीय जगह। साफ़ उपकरण और पारदर्शी इलाज की सुविधा उपलब्ध है।",
+          "ब्रेसेस एडजस्टमेंट में दर्द न के बराबर होता है। सहयोगी टीम और रविवार की सलाह सुविधा के कारण फॉलो-अप बहुत आसान रहता है।"
+        ],
+        aligners: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी के क्लिनिक से क्लियर अलाइनर्स का ऑर्थोडॉन्टिक ट्रीटमेंट कराया। बहुत आरामदायक और हाइजीनिक अनुभव रहा।",
+          "डॉ. राहुल कुमार ने क्लियर अलाइनर्स की पूरी प्रक्रिया सरल भाषा में समझाई। पहनने में हल्के और लगभग अदृश्य हैं, परिणाम भी अच्छा आ रहा है।",
+          "ऑर्थोडॉन्टिक इलाज के लिए यहां लेटेस्ट इक्विपमेंट का उपयोग होता है। डॉ. राहुल कुमार और विनम्र टीम हर चेकअप में पूरा सहयोग देते हैं।",
+          "दांतों के गैप के लिए क्लियर अलाइनर्स लिए और रोज़मर्रा के कामों में कोई परेशानी नहीं होती। समय पर फॉलो-अप और साफ़ क्लिनिक है।",
+          "नया बाजार, HDFC बैंक, लखीसराय के पास क्लियर अलाइनर्स के लिए यह क्लिनिक बहुत भरोसेमंद है। उचित मार्गदर्शन और देखभाल मिलती है।",
+          "क्लियर अलाइनर्स बिना दर्द के आरामदायक और प्राकृतिक लगते हैं। यहां की ऑर्थोडॉन्टिक केयर से मैं बहुत संतुष्ट हूं।"
+        ],
+        rct: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी से बिना दर्द के आरसीटी (RCT) कराया। क्लिनिक बहुत साफ़ और हाइजीनिक है तथा भरोसेमंद इलाज मिला।",
+          "मुझे आरसीटी से बहुत डर लगता था, लेकिन डॉ. राहुल कुमार ने डिजिटल एक्स-रे (RVG) की मदद से बहुत आसानी से पूरा किया।",
+          "डॉ. प्रेरणा सोनी ने आधुनिक उपकरणों से दर्द का सही कारण पहचाना और शांति से पूरा उपचार समझाया। बहुत संतोषजनक अनुभव रहा।",
+          "मेरा दांत आरसीटी से सुरक्षित बच गया। विनम्र और सहयोगी टीम पूरे समय मरीज़ को आराम और विश्वास का माहौल देती है।",
+          "सोनिया पोखर के सामने, नया बाजार में रूट कैनाल ट्रीटमेंट के लिए भरोसेमंद डेंटल केयर मिलती है। साफ़-सफ़ाई और स्टेरिलाइजेशन बहुत अच्छा है।",
+          "पहली ही विज़िट में तेज़ दांत दर्द से राहत मिल गई। बिना दर्द का इलाज और अच्छा फॉलो-अप मिला।"
+        ],
+        cleaning: [
+          "अल्ट्रासोनिक दांतों की सफ़ाई (स्केलिंग और पॉलिशिंग) कराई। डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी ने बहुत कोमलता से काम किया और क्लिनिक हाइजीनिक है।",
+          "डॉ. राहुल कुमार ने बिना मसूड़ों को चोट पहुंचाए दांतों के दाग और गंदगी साफ़ कर दी। लखीसराय में भरोसेमंद डेंटल केयर मिली।",
+          "डॉ. प्रेरणा सोनी ने सफ़ाई से पहले मसूड़ों की जांच की और सही ब्रशिंग के तरीके बताए। बहुत जानकारीपूर्ण विज़िट रही।",
+          "दांतों की सफ़ाई बहुत जल्दी और बिना दर्द के हो गई। लेटेस्ट इक्विपमेंट और विनम्र टीम के कारण बहुत आराम रहा।",
+          "मिश्रा मार्केट, नया बाजार में सफ़ाई कराने के बाद दांत बहुत ताज़ा और साफ़ लग रहे हैं। स्वच्छ व्यवस्था और आधुनिक मशीनें हैं।",
+          "नियमित दांतों की सफ़ाई के लिए लखीसराय का बेहतरीन क्लिनिक। आरामदायक प्रक्रिया और उचित परामर्श मिलता है।"
+        ],extraction: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी के पास मेरा दांत बहुत आसानी से निकाला गया। बिना दर्द का इलाज और साफ़-सुथरा क्लिनिक मिला।",
+          "डॉ. राहुल कुमार ने मेरा खराब अक्ल दाढ़ बहुत सावधानी से निकाला। सूजन कम हुई और घर पर देखभाल की पूरी जानकारी दी।",
+          "दांत निकालने से पहले डॉ. प्रेरणा सोनी ने डिजिटल एक्स-रे (RVG) देखकर सारी स्थिति समझाई, जिससे मेरा डर दूर हो गया।",
+          "दांत निकलवाने में दर्द नहीं हुआ और घाव भी जल्दी ठीक हो गया। विनम्र टीम ने बाद की देखभाल अच्छे से समझाई।",
+          "HDFC बैंक के पास लखीसराय में स्टेरलाइज्ड औज़ार और आधुनिक उपकरण देखकर भरोसा बढ़ा। पूरा अनुभव तनाव-मुक्त रहा।",
+          "पहले मैं बहुत घबराया हुआ था, लेकिन डॉक्टरों ने जल्दी और आराम से इलाज पूरा कर दिया।"
+        ],
+        implant: [
+          "प्रखर प्रज्ञा डेंटल क्लिनिक में डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी से डेंटल इम्प्लांट कराया। लेटेस्ट इक्विपमेंट और हाइजीनिक क्लिनिक है।",
+          "डॉ. राहुल कुमार ने डेंटल इम्प्लांट के हर चरण को स्पष्ट समझाया। बिल्कुल प्राकृतिक दांत जैसा लुक और मज़बूती मिली है।",
+          "डॉ. प्रेरणा सोनी के डिजिटल एक्स-रे मूल्यांकन से अंतिम फिटिंग तक सब कुछ पारदर्शिता और साफ़-सफ़ाई के साथ हुआ।",
+          "अपने डेंटल इम्प्लांट से मैं बहुत खुश हूं, बिल्कुल असली दांत जैसा महसूस होता है। डॉक्टर और विनम्र टीम ने हर बार पूरा सहयोग दिया।",
+          "बाज़ार समिति, नया बाजार क्षेत्र में डेंटल इम्प्लांट के लिए बहुत विश्वसनीय क्लिनिक है। आधुनिक मशीनें और स्वच्छ व्यवस्था है।",
+          "इम्प्लांट के बाद अब दोबारा आराम से खाना खा पा रहा हूं। बिना दर्द की प्रक्रिया और सच्ची सलाह मिली।"
+        ],
+        crown: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी से ज़िरकोनिया कैप/क्राउन लगवाया। दांत का रंग बिल्कुल प्राकृतिक मैच हुआ और क्लिनिक बहुत हाइजीनिक है।",
+          "डॉ. राहुल कुमार ने कैप की फिटिंग एकदम सही दी, चबाने में कोई दिक्कत या चुभन नहीं है।",
+          "डॉ. प्रेरणा सोनी से डिजिटल जांच और PFM व ज़िरकोनिया कैप के अंतर की स्पष्ट जानकारी मिली। भरोसेमंद डेंटल केयर मिली।",
+          "लेटेस्ट इक्विपमेंट और विनम्र टीम के सहयोग से कम विज़िट में ही सुंदर फिनिशिंग वाला क्राउन लग गया।",
+          "नया बाजार, लखीसराय में आगे के दांत पर कैप लगवाई—बिल्कुल असली दांत जैसी लगती है! बहुत अच्छा काम हुआ।",
+          "बिना दर्द के क्राउन फिटिंग हुई और पहले ही दिन से पूरा आराम मिला। लखीसराय में कैप के लिए विश्वसनीय क्लिनिक है।"
+        ],
+        smile: [
+          "यहां से स्माइल मेकओवर और टीथ वाइटनिंग कराई, जिससे मेरा आत्मविश्वास बहुत बढ़ा है! डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी का काम बहुत प्राकृतिक है।",
+          "डॉ. राहुल कुमार ने चेहरे के अनुसार स्माइल मेकओवर प्लान किया। परिणाम बहुत सुंदर और क्लिनिक बहुत साफ़-सुथरा है।",
+          "टीथ वाइटनिंग से पहले डॉ. प्रेरणा सोनी ने संवेदनशीलता (sensitivity) की जांच कर सुरक्षित सलाह दी। बहुत ईमानदार मार्गदर्शन मिला।",
+          "टीथ वाइटनिंग के बाद बिना किसी झनझनाहट के दांत चमक उठे। विनम्र टीम और आधुनिक उपकरणों के कारण अनुभव बहुत अच्छा रहा।",
+          "लखीसराय में HDFC बैंक, नया बाजार के पास स्माइल मेकओवर के लिए यह क्लिनिक भरोसेमंद डेंटल केयर और बेहतरीन परिणाम देता है।",
+          "आसान और बिना दर्द की टीथ वाइटनिंग हुई। परिवार के लोगों ने तुरंत चमक और फ़र्क महसूस किया।"
+        ],
+        kids: [
+          "अपने बच्चे के चेकअप के लिए डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी के पास आए थे। दोनों ने बहुत प्यार और धैर्य से बिना दर्द के इलाज किया।",
+          "डॉ. राहुल कुमार ने मेरे बच्चे की कैविटी का इलाज इतने आराम से किया कि वह बिल्कुल नहीं रोया। बहुत हाइजीनिक क्लिनिक है।",
+          "डॉ. प्रेरणा सोनी ने बच्चों के दांत साफ़ रखने और ब्रश करने का सही तरीका बहुत अच्छे से समझाया। बच्चा बिल्कुल सहज रहा!",
+          "रविवार चेकअप में बच्चे को लेकर आए थे। विनम्र टीम ने उसे शांत और खुश रखा। परिवारों के लिए भरोसेमंद डेंटल केयर है।",
+          "नया बाजार, लखीसराय में बच्चों के दांत दिखाने के लिए बहुत अच्छा क्लिनिक। साफ़ माहौल और धैर्यवान डॉक्टर हैं।",
+          "बेटी के दूध के दांत का इलाज बिना किसी डर के पूरा हो गया। माता-पिता के लिए भी उपयोगी सलाह मिली।"
+        ],denture: [
+          "माता-पिता के लिए बत्तीसी (डेंचर) डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी से बनवाई। फिटिंग बहुत आरामदायक है और क्लिनिक साफ़-सुथरा है।",
+          "डॉ. राहुल कुमार ने नाप बहुत बारीकी से लिया, जिससे पापा को बिल्कुल आरामदायक फिटिंग मिली। लखीसराय में अनुभवी डॉक्टर हैं।",
+          "मां के डेंचर ट्रायल में डॉ. प्रेरणा सोनी और टीम ने बहुत धैर्य और सम्मान से ध्यान दिया। अब वे आसानी से भोजन कर पाती हैं।",
+          "विनम्र टीम बुजुर्ग मरीज़ों के साथ बहुत आदर और अपनापन दिखाती है। प्राकृतिक लुक और आरामदायक फिटिंग से हम खुश हैं।",
+          "बाज़ार समिति, लखीसराय के पास फिक्स्ड और रिमूवेबल दोनों विकल्पों की सही जानकारी मिली। आधुनिक उपकरण और भरोसेमंद केयर है।",
+          "दादाजी अब फिर से आराम से भोजन कर पा रहे हैं। प्रखर प्रज्ञा डेंटल क्लिनिक की पूरी टीम को बहुत धन्यवाद!"
+        ],
+        filling: [
+          "डॉ. राहुल कुमार और डॉ. प्रेरणा सोनी से दांत के रंग की कैविटी फिलिंग कराई। बिना दर्द का इलाज और बिल्कुल प्राकृतिक फिनिशिंग मिली।",
+          "डॉ. राहुल कुमार ने जल्दी और आराम से कंपोज़िट फिलिंग करके मेरा दांत बचा लिया। साफ़ और हाइजीनिक क्लिनिक है।",
+          "डॉ. प्रेरणा सोनी ने डिजिटल एक्स-रे (RVG) से छोटी कैविटी शुरुआत में ही पकड़ ली, जिससे बड़ा इलाज टल गया।",
+          "बिना अधिक इंतजार के जल्दी और आराम से फिलिंग हो गई। लेटेस्ट इक्विपमेंट और विनम्र टीम से विज़िट आसान रही।",
+          "HDFC बैंक, नया बाजार, लखीसराय में दो फिलिंग कराईं। रंग बिल्कुल दांत से मेल खाता है और चबाने में कोई दिक्कत नहीं है।",
+          "कैविटी फिलिंग के बाद कोई झनझनाहट नहीं है और फिनिशिंग बहुत साफ़ है। भरोसेमंद डेंटल केयर के लिए अनुशंसित क्लिनिक।"
+        ]
+      }
+    };
+
+    let currentLang = "en";
+    let currentTreatment = "checkup";
+    const lastIndexMap = {};
+
+    const treatmentContainer = document.getElementById("treatmentButtons");
+    const reviewBox = document.getElementById("reviewBox");
+    const tipText = document.getElementById("tipText");
+    const newReviewLabel = document.getElementById("newReviewLabel");
+    const copyOpenLabel = document.getElementById("copyOpenLabel");
+    const copyOpenBtn = document.getElementById("copyOpenBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function renderTreatmentButtons() {
+      treatmentContainer.innerHTML = "";
+      TREATMENTS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (item.id === currentTreatment ? " active" : "");
+        btn.dataset.treatment = item.id;
+        btn.textContent = item.label[currentLang];
+        btn.addEventListener("click", () => {
+          currentTreatment = item.id;
+          renderTreatmentButtons();
+          showRandomReview();
+          resetCopyFeedback();
+        });
+        treatmentContainer.appendChild(btn);
+      });
+    }
+
+    function updateUiLanguage() {
+      const text = UI_TEXT[currentLang];
+      tipText.textContent = text.tip;
+      newReviewLabel.textContent = text.newBtn;
+      copyOpenLabel.textContent = text.copyBtn;
+      document.querySelectorAll("#langButtons .chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      renderTreatmentButtons();
+      showRandomReview();
+      resetCopyFeedback();
+    }
+
+    function showRandomReview() {
+      const list = REVIEWS[currentLang][currentTreatment];
+      const mapKey = `${currentLang}_${currentTreatment}`;
+      let nextIdx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && lastIndexMap[mapKey] === nextIdx) {
+        nextIdx = (nextIdx + 1) % list.length;
+      }
+      lastIndexMap[mapKey] = nextIdx;
+      reviewBox.value = list[nextIdx];
+    }
+
+    function resetCopyFeedback() {
+      copyOpenBtn.classList.remove("copied");
+      copyOpenLabel.textContent = UI_TEXT[currentLang].copyBtn;
+      statusMsg.textContent = "";
+    }
+
+    function copyFallback(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(temp);
+      return ok;
+    }
+
+    function copyAndOpen() {
+      const text = reviewBox.value.trim();
+      if (!text) return;
+
+      const finish = () => {
+        copyOpenBtn.classList.add("copied");
+        copyOpenLabel.textContent = UI_TEXT[currentLang].copiedBtn;
+        statusMsg.textContent = UI_TEXT[currentLang].status;
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => copyFallback(text));
+      } else {
+        copyFallback(text);
+      }
+
+      finish();
+
+      const win = window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = GOOGLE_REVIEW_URL;
+      }
+    }
+
+    document.querySelectorAll("#langButtons .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        updateUiLanguage();
+      });
+    });
+
+    document.getElementById("newReviewBtn").addEventListener("click", () => {
+      showRandomReview();
+      resetCopyFeedback();
+    });
+
+    copyOpenBtn.addEventListener("click", copyAndOpen);
+
+    updateUiLanguage();
+  </script>
 </body>
 </html>
